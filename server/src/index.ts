@@ -8,6 +8,7 @@ import authRoutes from "./routes/auth.route.js";
 import organizationRoutes from "./routes/organization.route.js";
 import projectRoutes from "./routes/project.route.js";
 import ticketRoutes from "./routes/ticket.route.js";
+import searchRoutes from "./routes/search.route.js";
 import aiRoutes from "./ai/ai.route.js";
 import helmet from "helmet";
 import { authenticateWorkspaceUser } from "./middlewares/authenticateWorkspaceUser.middleware.js";
@@ -40,6 +41,7 @@ app.use("/auth", authRoutes);
 app.use("/organization", authenticateWorkspaceUser, organizationRoutes);
 app.use("/project", authenticateWorkspaceUser, projectRoutes);
 app.use("/ticket", authenticateWorkspaceUser, ticketRoutes);
+app.use("/search", authenticateWorkspaceUser, searchRoutes);
 app.use("/ai", authenticateWorkspaceUser, aiRoutes);
 
 app.listen(3001, () => {

@@ -95,6 +95,7 @@ model Ticket {
   priority    TicketPriority @default(MEDIUM)
   assigneeId  String?
   position    String
+  descriptionSearchVectors Unsupported("tsvector")?
   storyPoints Int?
   createdById String?
   createdAt   DateTime       @default(now())
@@ -109,6 +110,7 @@ model Ticket {
 
   @@unique([projectId, ticketKey])
   @@index([columnId, position])
+  @@index([descriptionSearchVectors], type: Gin)
   @@index([assigneeId])
   @@index([projectId])
   @@index([typeId])

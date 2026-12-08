@@ -2,12 +2,12 @@
 
 import Dropdown from "@/components/common/Dropdown";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import NavbarSearch from "@/features/(workspace)/search/components/NavbarSearch";
 import { formatDisplayName, initialsOf } from "@/lib/utils/common";
 import useAuth from "@/lib/hooks/useAuth";
 import { useProject } from "@/providers/projectProvider";
-import { Bell, CircleHelp, LogOut, Search, UserRound } from "lucide-react";
+import { Bell, CircleHelp, LogOut, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 
@@ -61,16 +61,7 @@ const WorkspaceNavbar = () => {
       </nav>
 
       <div className="mx-auto hidden w-full max-w-xl md:block">
-        <div className="relative">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Search tickets, projects..."
-            className="h-9 bg-muted/40 pl-9 pr-12"
-          />
-          <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-block">
-            ⌘K
-          </kbd>
-        </div>
+        <NavbarSearch />
       </div>
 
       <div className="ml-auto flex items-center gap-2">
