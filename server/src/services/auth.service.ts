@@ -6,6 +6,11 @@ import {
   verifyRefreshToken,
   type AccessTokenPayload,
 } from "../utils/generateToken.js";
+import { createOrganizationTransaction } from "./organization.service.js";
+import {
+  createProjectWithMembership,
+  DEFAULT_PROJECT_NAME,
+} from "./project.service.js";
 
 const userAuthSelect = {
   email: true,
@@ -86,10 +91,27 @@ export const createUserInDefaultWorkspace = async (input: {
   });
 
   if (!defaultProject) {
-    throw new ApiError(
-      500,
-      "Default project is not configured. Please contact the administrator.",
+    const user = await prisma.user.create({
+      data: {
+        username: input.username,
+        email: input.email,
+        passwordHash: input.passwordHash,
+        isPrivacyPolicyAccepted: true,
+      },
+      select: { id: true },
+    });
+
+    const org = await createOrganizationTransaction(true, "", null, user.id);
+
+    await createProjectWithMembership(
+      org.id,
+      user.id,
+      DEFAULT_PROJECT_NAME,
+      null,
+      true,
     );
+
+    return { id: user.id, organizationId: org.id };
   }
 
   return prisma.$transaction(async (tx) => {

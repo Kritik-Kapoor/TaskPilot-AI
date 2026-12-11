@@ -7,6 +7,8 @@ import { ApiError } from "../utils/apiResponse.js";
 
 export const normalizeProjectName = (name: string) => name.toLowerCase();
 
+export const DEFAULT_PROJECT_NAME = "TaskPilot Frontend";
+
 export const DUPLICATE_PROJECT_NAME_MESSAGE =
   "A project with this name already exists in your organization";
 
@@ -79,6 +81,7 @@ export async function createProjectWithMembership(
   userId: string,
   name: string,
   description: string | null,
+  isDefault: boolean = false,
 ) {
   const projectKey = (await generateProjectKey(orgId, name)).trim();
   if (!projectKey) throw new Error("Failed to generate project key");
@@ -91,6 +94,7 @@ export async function createProjectWithMembership(
         organizationId: orgId,
         createdById: userId,
         projectKey,
+        isDefault,
       },
       select: {
         id: true,
@@ -109,7 +113,6 @@ export async function createProjectWithMembership(
     });
 
     await ensureOrgOwnerIsProjectAdmin(tx, orgId, project.id);
-
     await seedDefaultBoardColumns(tx, project.id);
     await seedDefaultIssueTypes(tx, project.id);
 

@@ -44,6 +44,7 @@ export const createOrganization = async (req: Request, res: Response) => {
     // No org yet and no conflict
     if (!userOrgId && !conflictingOrganization) {
       const organization = await createOrganizationTransaction(
+        false,
         orgName,
         description ?? null,
         userId,
